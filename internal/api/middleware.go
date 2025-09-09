@@ -1,11 +1,10 @@
-// internal/http/middleware.go
 package api
 
 import (
 	"net/http"
 	"strings"
 
-	"github.com/yourname/chat-api/internal/auth"
+	"github.com/mtrun175/chat-api/internal/auth"
 )
 
 func AuthMiddleware(secret []byte) func(http.Handler) http.Handler {
@@ -34,25 +33,24 @@ func AuthMiddleware(secret []byte) func(http.Handler) http.Handler {
 			}
 
 			if token == "" {
-				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "missing token"})
+				WriteJSON(w, http.StatusUnauthorized, map[string]string{"error": "missing token"})
 				return
 			}
 
 			claims, err := auth.Parse(token, secret)
 			if err != nil {
-				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid token"})
+				WriteJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid token"})
 				return
 			}
 
-			// check claims.UserID an toàn
 			if claims == nil || claims.UserID == 0 {
-				writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid claims"})
+				WriteJSON(w, http.StatusUnauthorized, map[string]string{"error": "invalid claims"})
 				return
 			}
 
-			ctx := withUserID(r.Context(), claims.UserID)
+			// ✅ fix: dùng WithUserID chứ không phải withUserID
+			ctx := WithUserID(r.Context(), claims.UserID)
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	}
 }
-	

@@ -8,9 +8,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/yourname/chat-api/internal/migrate"
-	"github.com/yourname/chat-api/internal/model"
-	"github.com/yourname/chat-api/internal/repo"
+	"github.com/mtrun175/chat-api/internal/migrate"
+	"github.com/mtrun175/chat-api/internal/model"
+	"github.com/mtrun175/chat-api/internal/repo"
 )
 
 func testDB(t *testing.T) *pgxpool.Pool {
@@ -79,17 +79,36 @@ func TestRoom_Membership_List(t *testing.T) {
 	if err != nil {
 		t.Fatalf("create private room: %v", err)
 	}
+
+	// guest join private
 	if err := r.AddMember(context.Background(), roomPriv.ID, guest.ID); err != nil {
 		t.Fatalf("add member: %v", err)
 	}
 
+	// check guest thấy 2 rooms
 	roomsForGuest, err := r.ListRooms(context.Background(), guest.ID)
 	if err != nil {
 		t.Fatalf("list rooms: %v", err)
 	}
-	// guest thấy public + private được add
 	if len(roomsForGuest) < 2 {
 		t.Fatalf("expect >=2 rooms, got %d", len(roomsForGuest))
+	}
+
+	// check IsMember
+	ok, err := r.IsMember(context.Background(), roomPriv.ID, guest.ID)
+	if err != nil {
+		t.Fatalf("isMember: %v", err)
+	}
+	if !ok {
+		t.Fatalf("expect guest is member of private room")
+	}
+
+	ok2, err := r.IsMember(context.Background(), roomPriv.ID, 99999) // user không tồn tại
+	if err != nil {
+		t.Fatalf("isMember non-exist: %v", err)
+	}
+	if ok2 {
+		t.Fatalf("expect false for non-member")
 	}
 
 	_ = roomPub

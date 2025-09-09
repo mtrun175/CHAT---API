@@ -4,7 +4,7 @@ package repo
 import (
 	"context"
 
-	"github.com/yourname/chat-api/internal/model"
+	"github.com/mtrun175/chat-api/internal/model"
 )
 
 type Repo interface {
@@ -15,6 +15,7 @@ type Repo interface {
 	CreateRoom(ctx context.Context, name string, isPublic bool, ownerID int64) (model.Room, error)
 	AddMember(ctx context.Context, roomID, userID int64) error
 	ListRooms(ctx context.Context, userID int64) ([]model.Room, error)
+	IsMember(ctx context.Context, roomID, userID int64) (bool, error)
 
 	SaveMessage(ctx context.Context, m model.Message) (model.Message, error)
 	ListMessages(ctx context.Context, roomID int64, limit int, beforeID *int64) ([]model.Message, error)

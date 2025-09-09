@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/yourname/chat-api/internal/model"
+	"github.com/mtrun175/chat-api/internal/model"
 )
 
 var (
@@ -201,4 +201,21 @@ LIMIT $3`
 		out = append(out, m)
 	}
 	return out, nil
+}
+
+// ---------- Helpers ----------
+func (r *PGRepo) IsMember(ctx context.Context, roomID, userID int64) (bool, error) {
+	ctx, cancel := r.withTimeout(ctx)
+	defer cancel()
+
+	q := `SELECT 1 FROM room_members WHERE room_id=$1 AND user_id=$2 LIMIT 1`
+	var tmp int
+	err := r.db.QueryRow(ctx, q, roomID, userID).Scan(&tmp)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return false, nil
+		}
+		return false, fmt.Errorf("is member: %w", err)
+	}
+	return true, nil
 }

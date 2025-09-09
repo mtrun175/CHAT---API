@@ -8,7 +8,7 @@ import (
 )
 
 type Claims struct {
-	UserID int64 `json:"uid"`
+	UserID int64 `json:"user_id"` // ✅ đổi uid -> user_id
 	jwt.RegisteredClaims
 }
 

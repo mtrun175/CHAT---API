@@ -1,10 +1,11 @@
-module github.com/yourname/chat-api
+module github.com/mtrun175/chat-api
 
 go 1.25.0
 
 require (
 	github.com/go-chi/chi/v5 v5.2.2
 	github.com/golang-jwt/jwt/v5 v5.3.0
+	github.com/gorilla/websocket v1.5.3
 	github.com/jackc/pgx/v5 v5.7.5
 	golang.org/x/crypto v0.41.0
 )

@@ -12,10 +12,10 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/yourname/chat-api/internal/config"
-	api "github.com/yourname/chat-api/internal/http"
-	"github.com/yourname/chat-api/internal/migrate"
-	"github.com/yourname/chat-api/internal/repo"
+	"github.com/mtrun175/chat-api/internal/config"
+	"github.com/mtrun175/chat-api/internal/api"
+	"github.com/mtrun175/chat-api/internal/migrate"
+	"github.com/mtrun175/chat-api/internal/repo"
 )
 
 func main() {
